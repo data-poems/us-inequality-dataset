@@ -67,7 +67,7 @@ Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection.
 
 | File | Records | Source |
 |------|---------|--------|
-| `military_firearm_merged_analysis.csv` | 54 records, 50 distinct states | Source URLs and reference years not supplied |
+| `military_firearm_merged_analysis.csv` | 54 records, 50 distinct states | Census ACS + CDC + VA; source URLs and reference years not supplied |
 | `military_firearm_veterans.csv` | -- | Veteran population by state |
 | `military_firearm_ptsd.csv` | -- | PTSD and mental health indicators |
 | `military_firearm_suicide.csv` | -- | Veteran suicide rates |
@@ -192,7 +192,8 @@ const data = await d3.csv("healthcare/healthcare_desert_merged.csv");
 | American Community Survey | Census Bureau | [data.census.gov](https://data.census.gov) |
 | Food Access Research Atlas (separate source workbook) | USDA ERS | [ers.usda.gov](https://www.ers.usda.gov/data-products/food-access-research-atlas/) |
 | Hospital Compare | CMS | [data.cms.gov](https://data.cms.gov/provider-data/dataset/xubh-q36u) |
-| Veteran indicators | Not established by supplied metadata | Source URLs and reference years unavailable |
+| Health Professional Shortage Areas | HRSA | [data.hrsa.gov](https://data.hrsa.gov) |
+| Veteran Statistics | VA + CDC | Multiple sources |
 
 ## Master Dataset
 

@@ -39,7 +39,7 @@ I collect inequality indicators for 3,222 US counties and county equivalents, al
 | Healthcare | `healthcare/healthcare_desert_merged.csv` | 3,222 | Census ACS 2022 proxies |
 | Housing | `housing/housing_crisis_merged.csv` | 3,222 | Census ACS 2022 |
 | Hospitals | `cms/cms_hospitals_20260121.csv` | 5,421 | CMS Hospital Compare |
-| Veterans | `veterans/military_firearm_merged_analysis.csv` | 54 records, 50 states | Source URLs and years unavailable |
+| Veterans | `veterans/military_firearm_merged_analysis.csv` | 54 records, 50 states | Census + CDC + VA; source URLs and years unavailable |
 | Economic (Gini) | `economic/gini_by_county.csv` | 3,222 | Census ACS 2022 (B19083) |
 | Economic (Unemployment) | `economic/unemployment_by_county.csv` | 3,222 | Census ACS 2022 (B23025) |
 | Economic (Poverty Depth) | `economic/poverty_depth_by_county.csv` | 3,222 | Census ACS 2022 (C17002) |
@@ -55,6 +55,7 @@ County tables use 5-digit FIPS codes (`state_fips + county_fips`): `"01001"` = A
 - [Census ACS](https://data.census.gov) (public domain)
 - Separate source workbook: [USDA Food Access Atlas](https://www.ers.usda.gov/data-products/food-access-research-atlas/)
 - [CMS Hospital Compare](https://data.cms.gov)
+- [HRSA HPSA](https://data.hrsa.gov)
 
 ## Use and Limits
 
