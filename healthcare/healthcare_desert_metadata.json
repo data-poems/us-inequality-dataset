@@ -9,5 +9,9 @@
     "county_health_rankings": 3222,
     "poverty": 3222,
     "rural_urban": 3222
-  }
+  },
+  "limitations": [
+    "The sources above describe Census ACS proxies and a population-based classification, not HRSA HPSA designations.",
+    "ACS table IDs, proxy formulas, population thresholds, hospital closure risk weights, and category cutoffs are not supplied. Uninsured fields and closure risk scores should not be treated as validated measures."
+  ]
 }

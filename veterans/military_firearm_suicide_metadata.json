@@ -8,5 +8,8 @@
     "civilian_suicide_rate",
     "veteran_risk_ratio"
   ],
-  "created": "2025-10-25T22:04:12.783880"
+  "created": "2025-10-25T22:04:12.783880",
+  "source_url": null,
+  "reference_year": null,
+  "provenance_note": "Source URLs and reference years are not supplied; the created timestamp is not a data reference year."
 }

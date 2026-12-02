@@ -1,6 +1,6 @@
 {
   "filename": "military_firearm_merged_analysis.csv",
-  "description": "Complete merged dataset with all indicators",
+  "description": "Merged state indicators with installation-level economic impact records",
   "rows": 54,
   "columns": [
     "NAME",
@@ -27,5 +27,10 @@
     "ffl_per_100k",
     "active_duty_per_100k"
   ],
-  "created": "2025-10-25T22:04:16.710770"
+  "created": "2025-10-25T22:04:16.710770",
+  "source_url": null,
+  "reference_year": null,
+  "provenance_note": "Source URLs and reference years are not supplied; the created timestamp is not a data reference year.",
+  "distinct_states": 50,
+  "merge_note": "54 rows represent 50 states. Installation matches repeat California three times, North Carolina twice, and Texas twice. State indicators repeat on those rows; state totals must not be summed across installations. Fort Liberty and Fort Bragg (Liberty) appear as separate installation records and may refer to the same installation."
 }
