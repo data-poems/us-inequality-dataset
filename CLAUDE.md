@@ -1,67 +1,34 @@
-# CLAUDE.md
-<!-- Navigation: ~/datasets/us-inequality-atlas/CLAUDE.md -->
-<!-- Parent: ~/datasets/CLAUDE.md -->
-<!-- Map: ~/CLAUDE_MAP.md -->
+# Repository Guide
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## What This Is
-
-County-level inequality data for ~3,200 US counties from Census ACS, CMS, USDA, and HRSA. All files use 5-digit FIPS codes as the merge key. Has its own git repo at `lukeslp/us-inequality-atlas`.
-
-## Directory Layout
-
-```
-us-inequality-atlas/
-├── food_deserts/          # 7 files: county-level food access + SNAP gaps
-├── healthcare/            # 2 files: healthcare deserts + CMS hospitals
-├── housing/               # 1 file: rent burden, income, housing units
-├── veterans/              # 10+ files: veteran demographics, PTSD, suicide, VA healthcare
-├── economic/              # 3 files: Gini coefficient, unemployment, poverty depth
-├── education/             # 1 file: education attainment by county
-├── disability/            # 1 file: census disability rates by county
-├── cms/                   # 1 file: CMS hospitals (Jan 2026 refresh)
-├── merged/                # inequality_master.csv (all dimensions combined)
-├── fetch_census_acs.py    # Data pipeline: fetches ACS 2022 data (needs CENSUS_API_KEY)
-├── exploration.ipynb      # Jupyter notebook for data exploration
-├── dataset-metadata.json  # Kaggle metadata
-├── DATASET_CARD.md        # HuggingFace dataset card
-└── README.md
-```
+This repository contains county inequality indicators, state veteran tables, hospital facility records, and a USDA source workbook. See [README.md](README.md) for the file inventory, provenance limits, and merge conventions.
 
 ## Data Pipeline
 
+From the repository root, with Python 3.9+:
+
 ```bash
-# Requires CENSUS_API_KEY environment variable
 python3 fetch_census_acs.py
 ```
 
-Fetches from Census ACS 2022 5-Year API:
-- B19083 (Gini coefficient)
-- B15003 (Education attainment)
-- B23025 (Employment status)
-- C17002 (Poverty depth)
+The script uses the Python standard library and requires network access to the Census ACS 2022 5-Year API. It does not read `CENSUS_API_KEY`. It overwrites CSVs and metadata under the repository's `economic/` and `education/` directories for these tables:
 
-Outputs CSVs in `economic/` and `education/` subdirectories.
+- B19083: Gini coefficient
+- B15003: educational attainment
+- B23025: employment status
+- C17002: poverty depth
 
-## Key Merge Pattern
+It does not regenerate the master dataset or its scores. Review the diff before keeping a refresh; restore the affected files from version control to discard it.
 
-Every county-level CSV uses `fips` (5-digit string) as the primary key:
+## Data Use
 
-```python
-import pandas as pd
-food = pd.read_csv("food_deserts/food_desert_merged.csv", dtype={"fips": str})
-health = pd.read_csv("healthcare/healthcare_desert_merged.csv", dtype={"fips": str})
-merged = food.merge(health, on="fips")
-```
+County CSVs use unique five-digit `fips` strings. Hospital CSVs use facility identifiers, and veteran CSVs use state names. Installation matches repeat state indicators in the veteran merged table. Read identifier columns as strings and check join cardinality before aggregating.
 
-## Integration Points
+`exploration.ipynb` uses pandas, NumPy, Matplotlib, and a Jupyter environment. The raw workbook in `source/` uses Git LFS. The repository has no dependency manifest, test suite, or CI workflow.
 
-- **Interactive Atlas** (`~/html/datavis/interactive/atlas/`): Multiple files from this dataset power atlas layers (food-access, housing-burden, housing-crisis, veterans, disability, healthcare-deserts, poverty)
-- **Data Trove**: Files symlinked/referenced via `/datavis/data_trove/`
+## Distribution
 
-## Platforms
+- Repository: `data-poems/us-inequality-dataset`
+- Existing Hugging Face location: `lukeslp/us-inequality-atlas`
+- Existing Kaggle location: `lucassteuber/us-inequality-atlas`
 
-- **GitHub**: `lukeslp/us-inequality-atlas`
-- **HuggingFace**: `lukeslp/us-inequality-atlas`
-- **Kaggle**: `lucassteuber/us-inequality-atlas`
+The two dataset cards are retained as distribution copies. External distribution freshness is not established by the repository files.

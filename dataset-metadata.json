@@ -1,1 +1,11 @@
-"{\"datasetId\": 9295239, \"datasetSlug\": \"bluesky-social\", \"ownerUser\": \"lucassteuber\", \"usabilityRating\": 0.8823529411764706, \"totalViews\": 54, \"totalVotes\": 1, \"totalDownloads\": 3, \"title\": \"Bluesky Social: December 2025\", \"subtitle\": \"101,040 posts from the Bluesky social network from December 2-25, 2025 \", \"description\": \"## Dataset Overview\\n\\n[Live Collection View](https://dr.eamer.dev/bluesky/firehose/)\\n\\n- Collection Period: December 2-25, 2025\\n- Source: Bluesky social media posts via the AT Protocol firehose\\n- Anonymization: All author identifiers anonymized using SHA-256 hashing\\n\\n## Data Included\\n\\nLive view while collecting: dr.eamer.dev/bluesky/firehose/\\n\\n- Post Text\\n- Sentiment Scores: VADER\\n- Detected Languages: 90 languages\\n- Thread Structure: Reply chains preserved via hashes\\n- Media Flags\\n- Embed Types\\n- Hashtags\\n- Mentions\\n- External Links\\n\\n## Data Excluded\\n\\n- Engagement Metrics: Likes, reposts, reply counts (stored separately in user repositories)\\n\\n### Use Cases\\n\\n- Sentiment Analysis\\n- Multilingual NLP\\n- Temporal Patterns\\n- Content Analysis\\n- Language Modeling\\n- Thread Structure Analysis\\n\\n### Not Suitable For\\n\\n- Virality Prediction\\n- Influence Analysis\\n- Popularity Modeling\\n- Anything Requiring Engagement Counts\\n\\n### Author Demographics\\n\\n- Unique Authors: 43,998\\n- Language Distribution:\\n  - 60% English\\n  - 12% Japanese\\n  - 11% Unknown\\n  - 4% en-US\\n  - 2% Korean          \", \"keywords\": [\"demographics\", \"intermediate\", \"text\", \"holidays and cultural events\", \"social networks\"], \"licenses\": [{\"name\": \"MIT\"}]}"
+{
+  "title": "US Inequality Atlas",
+  "id": "lucassteuber/us-inequality-atlas",
+  "subtitle": "County inequality indicators, state veteran tables, and hospital facility records",
+  "description": "County tables cover poverty, education, employment, housing, food access proxies, healthcare proxies, and disability. Separate tables contain veteran indicators by state and CMS hospital facilities. The county master table has 3,222 rows. Source years vary; veteran source URLs and reference years, healthcare proxy formulas, and composite-score methodology are not supplied. See README.md for provenance limits and merge keys.",
+  "licenses": [
+    {
+      "name": "MIT"
+    }
+  ]
+}

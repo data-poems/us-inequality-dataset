@@ -10,5 +10,8 @@
     "total_personnel",
     "direct_jobs"
   ],
-  "created": "2025-10-25T22:04:12.785616"
+  "created": "2025-10-25T22:04:12.785616",
+  "source_url": null,
+  "reference_year": null,
+  "provenance_note": "Source URLs and reference years are not supplied; the created timestamp is not a data reference year."
 }

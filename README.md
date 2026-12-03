@@ -26,16 +26,11 @@ size_categories:
 
 # US Inequality Atlas
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Data Sources](https://img.shields.io/badge/Sources-Census%20ACS%20%7C%20CMS%20%7C%20USDA%20%7C%20HRSA-green)](https://data.census.gov)
-[![HuggingFace](https://img.shields.io/badge/%F0%9F%A4%97-HuggingFace-yellow)](https://huggingface.co/datasets/lukeslp/us-inequality-atlas)
-[![Kaggle](https://img.shields.io/badge/Kaggle-Dataset-20BEFF)](https://www.kaggle.com/datasets/lucassteuber/us-inequality-atlas)
-
 **Live visualization:** [https://dr.eamer.dev/datavis/inequality-atlas/](https://dr.eamer.dev/datavis/inequality-atlas/)
 
-County-level inequality data for all ~3,200 US counties, keyed on 5-digit FIPS codes. Covers food deserts, healthcare access, housing affordability, hospital infrastructure, veteran demographics, disability prevalence, income inequality (Gini coefficient), education attainment, unemployment, and poverty depth.
+I collect inequality indicators for 3,222 US counties and county equivalents, alongside state veteran indicators and hospital facility records. The county tables cover food access proxies, healthcare proxies, housing, disability, income inequality, education, employment, and poverty.
 
-I assembled this from Census ACS, CMS, USDA, and HRSA data for the inequality visualization series at [dr.eamer.dev/datavis](https://dr.eamer.dev/datavis/). Every file uses FIPS codes as the merge key, so you can join any combination.
+I assembled this for the inequality visualization series at [dr.eamer.dev/datavis](https://dr.eamer.dev/datavis/). Census ACS and CMS are identified in the supplied metadata, and a USDA source workbook is included separately. Source documentation is incomplete for several derived indicators and veteran tables; see the limits below.
 
 Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection.
 
@@ -47,11 +42,11 @@ Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection.
 
 | File | Records | Source |
 |------|---------|--------|
-| `food_desert_merged.csv` | 3,222 counties | Census ACS 2021 + USDA Food Access Atlas 2019 |
-| `state_rankings.json` | 50 states | Aggregated state-level rankings |
-| `worst_counties.json` | Top worst | Counties with highest food desert scores |
-| `children_impact.json` | -- | Child food insecurity indicators |
-| `snap_gap_states.json` | 50 states | SNAP coverage gaps |
+| `food_desert_merged.csv` | 3,222 counties | Census ACS poverty and vehicle access; reference year unspecified |
+| `state_rankings.json` | 52 state-level entries | Aggregated rankings, including DC and Puerto Rico |
+| `worst_counties.json` | 10 counties | Counties ranked by a derived risk score |
+| `children_impact.json` | 52 state-level entries | Estimated child poverty and vehicle access indicators |
+| `snap_gap_states.json` | 20 states | Estimated SNAP coverage gaps |
 | `regional_analysis.json` | -- | Regional breakdowns |
 | `national_summary.json` | -- | National aggregate stats |
 
@@ -59,7 +54,7 @@ Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection.
 
 | File | Records | Source |
 |------|---------|--------|
-| `healthcare_desert_merged.csv` | 3,222 counties | Census ACS 2022 + HRSA HPSA |
+| `healthcare_desert_merged.csv` | 3,222 counties | Census ACS 2022 proxies; no documented HRSA input |
 | `cms_hospitals_2025.csv` | 5,421 hospitals | CMS Hospital Compare |
 
 ### Housing (`housing/`)
@@ -72,7 +67,7 @@ Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection.
 
 | File | Records | Source |
 |------|---------|--------|
-| `military_firearm_merged_analysis.csv` | 54 states/territories | Census ACS + CDC + VA |
+| `military_firearm_merged_analysis.csv` | 54 records, 50 distinct states | Census ACS + CDC + VA; source URLs and reference years not supplied |
 | `military_firearm_veterans.csv` | -- | Veteran population by state |
 | `military_firearm_ptsd.csv` | -- | PTSD and mental health indicators |
 | `military_firearm_suicide.csv` | -- | Veteran suicide rates |
@@ -104,7 +99,7 @@ Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection.
 
 | File | Records | Source |
 |------|---------|--------|
-| `cms_hospitals_20260121.csv` | 5,421 hospitals | CMS Hospital Compare (Jan 2026 refresh) |
+| `cms_hospitals_20260121.csv` | 5,421 hospitals | CMS Hospital Compare; normalized column names |
 
 ### Source Data (`source/`)
 
@@ -123,7 +118,7 @@ State FIPS (2 digits) + County FIPS (3 digits)
 Example: "01001" = Autauga County, Alabama
 ```
 
-This means you can merge any combination of datasets:
+County tables can be joined one-to-one on `fips`. Hospital tables use facility IDs (`facility_id` or `Facility ID`), and veteran tables use state names; neither joins directly on county FIPS. For example:
 
 ```python
 import pandas as pd
@@ -132,13 +127,41 @@ food = pd.read_csv("food_deserts/food_desert_merged.csv", dtype={"fips": str})
 health = pd.read_csv("healthcare/healthcare_desert_merged.csv", dtype={"fips": str})
 housing = pd.read_csv("housing/housing_crisis_merged.csv", dtype={"fips": str})
 
-merged = food.merge(health, on="fips", suffixes=("_food", "_health"))
-merged = merged.merge(housing, on="fips")
+merged = food.merge(health, on="fips", suffixes=("_food", "_health"), validate="one_to_one")
+merged = merged.merge(housing, on="fips", validate="one_to_one")
 ```
 
 ---
 
 ## Quick Start
+
+Run examples from the repository root. The fetch script uses only the Python standard library (Python 3.9+). The Python examples need pandas; `exploration.ipynb` needs pandas, NumPy, Matplotlib, and a Jupyter notebook environment. No dependency manifest or pinned versions are supplied.
+
+To open the notebook in an environment with those packages installed:
+
+```bash
+jupyter notebook exploration.ipynb
+```
+
+The D3 example assumes D3 is available in the browser.
+
+### Retrieve the source workbook
+
+The CSV and JSON files can be used without the workbook. `source/food_access_atlas_2019.xlsx` is tracked with Git LFS, as configured in `.gitattributes`. With Git LFS installed, retrieve it from the repository root:
+
+```bash
+git lfs pull
+```
+
+This requires network access. A small text pointer in place of the workbook means the LFS object has not been downloaded.
+
+### Refresh Census tables
+
+```bash
+python3 fetch_census_acs.py
+```
+
+This requires network access to the Census API and overwrites the Gini, unemployment, poverty-depth, and education CSVs and their metadata under this repository's `economic/` and `education/` directories. The script does not read `CENSUS_API_KEY`. It does not rebuild the master table or the other datasets.
 
 ### Python
 
@@ -148,7 +171,7 @@ import pandas as pd
 # Load any county-level dataset
 df = pd.read_csv("food_deserts/food_desert_merged.csv", dtype={"fips": str})
 
-# Worst counties for food access
+# Counties with the highest poverty rates
 worst = df.nlargest(20, "poverty_rate")
 print(worst[["fips", "name", "poverty_rate", "no_vehicle_pct"]])
 ```
@@ -167,10 +190,24 @@ const data = await d3.csv("healthcare/healthcare_desert_merged.csv");
 | Source | Agency | URL |
 |--------|--------|-----|
 | American Community Survey | Census Bureau | [data.census.gov](https://data.census.gov) |
-| Food Access Research Atlas | USDA ERS | [ers.usda.gov](https://www.ers.usda.gov/data-products/food-access-research-atlas/) |
+| Food Access Research Atlas (separate source workbook) | USDA ERS | [ers.usda.gov](https://www.ers.usda.gov/data-products/food-access-research-atlas/) |
 | Hospital Compare | CMS | [data.cms.gov](https://data.cms.gov/provider-data/dataset/xubh-q36u) |
 | Health Professional Shortage Areas | HRSA | [data.hrsa.gov](https://data.hrsa.gov) |
 | Veteran Statistics | VA + CDC | Multiple sources |
+
+## Master Dataset
+
+`merged/inequality_master.csv` has 3,222 rows with unique county FIPS keys. It combines county indicators and includes `composite_index` and six dimension scores: economic, education, healthcare, housing, food, and disability. Hospital facilities and state veteran records are separate tables.
+
+The repository does not include the master-table generation script, score weights, normalization rules, or missing-value policy. I cannot reproduce those scores from the supplied files alone. Treat them as exploratory values, and use the underlying indicators when a reproducible method is required.
+
+## Provenance and Limits
+
+- **Food access:** The county metadata identifies Census ACS poverty and vehicle access, without table IDs or a reference year. The workbook's presence does not establish that it contributed to the county CSV. No grocery-store fields support the earlier CBP claim. In every supplied county row, `snap_eligible_est = poverty_pop` and `snap_participants_est = round(snap_eligible_est * 0.67)`. This describes the stored values, not documented eligibility rules or measured SNAP enrollment. The assumption's rationale, vehicle-access denominators, and summary risk-score methods are not supplied.
+- **Healthcare:** The metadata describes Census ACS 2022 proxies and population-based rural classifications. It does not establish HRSA HPSA input. ACS table IDs, proxy formulas, population thresholds, closure-risk weights, and category cutoffs are missing. I cannot validate these as measured uninsured rates or hospital closure probabilities.
+- **Veterans:** The merged table has 54 records for 50 states. California appears three times, North Carolina twice, and Texas twice because installation-level economic impact records repeat state indicators. Do not sum repeated state populations or rates. The installation table lists Fort Liberty and Fort Bragg (Liberty) separately; their possible overlap is unresolved. The individual veteran-population table covers 49 states. Source URLs and reference years are missing across these files; creation timestamps do not establish reference years. The notebook retains installation repetitions in its veteran plots and summaries.
+- **Hospitals:** Both snapshots contain the same 5,421 facility IDs and 38 columns. `healthcare/cms_hospitals_2025.csv` retains the CMS headers and zero-padded ZIP codes; `cms/cms_hospitals_20260121.csv` renames the first 11 columns, drops leading ZIP zeros in 356 rows, and writes five group-footnote fields with decimal suffixes in some rows. All other field values match by facility ID. The filenames alone do not establish different reporting periods. Preserve facility IDs as strings and pad ZIP codes to five digits when needed.
+- **Coverage and missing values:** County files include DC and Puerto Rico and contain missing values. `food_deserts/state_rankings.json` and `food_deserts/children_impact.json` contain a nonstandard `NaN` for Puerto Rico's missing state name; strict JSON parsers reject those files. Source years vary; the fetch script covers only four ACS 2022 tables. The housing scatterplot uses complete rows across all three plotted fields so its coordinates and colors stay aligned.
 
 ---
 
@@ -178,21 +215,14 @@ const data = await d3.csv("healthcare/healthcare_desert_merged.csv");
 
 - [Data Trove](https://dr.eamer.dev/datavis/data_trove/) -- full dataset catalog
 - [lukesteuber.com](https://lukesteuber.com) -- portfolio
-- [GitHub](https://github.com/lukeslp/us-inequality-atlas)
+- [GitHub](https://github.com/data-poems/us-inequality-dataset)
 - [HuggingFace Dataset](https://huggingface.co/datasets/lukeslp/us-inequality-atlas)
 - [Kaggle Dataset](https://www.kaggle.com/datasets/lucassteuber/us-inequality-atlas)
 
 ---
 
-## Author
-
-**Luke Steuber**
-- [lukesteuber.com](https://lukesteuber.com)
-- [dr.eamer.dev](https://dr.eamer.dev)
-- [@lukesteuber.com](https://bsky.app/profile/lukesteuber.com) on Bluesky
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
 
-Source data is from US federal agencies (public domain).
+Census, CMS, and USDA source material is third-party US federal data. Veteran source attribution and terms are not established by the supplied metadata; the MIT license does not resolve those missing source terms.

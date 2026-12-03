@@ -15,8 +15,14 @@
     "no_vehicle_pct"
   ],
   "sources": [
-    "Census ACS (poverty, vehicle access)",
-    "Census CBP (grocery stores)",
-    "USDA Food Access Research Atlas (recommended)"
+    "Census ACS (poverty, vehicle access; reference year and table IDs not supplied)"
+  ],
+  "source_url": "https://data.census.gov",
+  "reference_year": null,
+  "limitations": [
+    "USDA Food Access Research Atlas 2019 is supplied separately in source/ using Git LFS; its use in this county table is not documented.",
+    "The previous metadata listed Census CBP grocery stores, but this table contains no grocery-store fields and no generation script establishes that input.",
+    "SNAP fields are estimates, not measured eligibility or enrollment. Across the supplied CSV, snap_eligible_est equals poverty_pop and snap_participants_est equals round(snap_eligible_est * 0.67). This observed relationship does not establish the rationale for the assumption.",
+    "Vehicle-access denominators and methods for the food summary JSON files and risk scores are not fully documented."
   ]
 }

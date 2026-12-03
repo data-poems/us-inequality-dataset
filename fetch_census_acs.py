@@ -14,7 +14,7 @@ from urllib.request import urlopen, Request
 from urllib.error import HTTPError, URLError
 
 BASE_URL = "https://api.census.gov/data/2022/acs/acs5"
-OUTPUT_DIR = "/home/coolhand/datasets/us-inequality-atlas"
+OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # FIPS state codes to state abbreviations
 STATE_FIPS = {
