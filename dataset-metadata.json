@@ -2,7 +2,7 @@
   "title": "US Inequality Atlas",
   "id": "lucassteuber/us-inequality-atlas",
   "subtitle": "County inequality indicators, state veteran tables, and hospital facility records",
-  "description": "County tables cover poverty, education, employment, housing, food access proxies, healthcare proxies, and disability. Separate tables contain veteran indicators by state and CMS hospital facilities. The county master table has 3,222 rows. Source years vary; veteran source URLs and reference years, healthcare proxy formulas, and composite-score methodology are not supplied. See README.md for provenance limits and merge keys.",
+  "description": "County tables cover poverty, education, employment, housing, food access proxies, healthcare proxies, and disability. Separate tables contain veteran indicators by state and CMS hospital facilities. The county master table has 3,222 rows. Source years vary; veteran source URLs and reference years are not supplied. Corrected December 23, 2026: insurance and disability figures in three county files were wrong, so replace earlier downloads. See README.md for provenance limits and merge keys.",
   "licenses": [
     {
       "name": "MIT"

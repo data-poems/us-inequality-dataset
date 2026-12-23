@@ -1,9 +1,9 @@
 {
   "collection_date": "2026-01-17T22:47:01.139123",
   "sources": {
-    "county_health_rankings": "Census ACS 2022 (proxy for uninsured rate)",
-    "poverty": "Census ACS 2022",
-    "rural_urban": "Population-based classification"
+    "county_health_rankings": "Census ACS 2018-2022, table B27001 (people without health insurance)",
+    "poverty": "Census ACS 2018-2022, table B17001",
+    "rural_urban": "Rural is a population under 50,000"
   },
   "record_counts": {
     "county_health_rankings": 3222,
@@ -11,7 +11,9 @@
     "rural_urban": 3222
   },
   "limitations": [
-    "The sources above describe Census ACS proxies and a population-based classification, not HRSA HPSA designations.",
-    "ACS table IDs, proxy formulas, population thresholds, hospital closure risk weights, and category cutoffs are not supplied. Uninsured fields and closure risk scores should not be treated as validated measures."
-  ]
+    "Uninsured figures are survey estimates.",
+    "hospital_closure_risk_score contains no hospital data. It is 25 for a population under 50,000 plus 25 for a poverty rate of 20% or more.",
+    "No HRSA HPSA designations are included."
+  ],
+  "corrected": "2026-12-23"
 }

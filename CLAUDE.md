@@ -17,7 +17,7 @@ The script uses the Python standard library and requires network access to the C
 - B23025: employment status
 - C17002: poverty depth
 
-It does not regenerate the master dataset or its scores. Review the diff before keeping a refresh; restore the affected files from version control to discard it.
+`python3 rebuild_health_disability.py` (needs pandas) rebuilds the insurance and disability columns, the two scores that use them, and the composite index. The fetch script does not regenerate the master dataset or its scores. Review the diff before keeping a refresh; restore the affected files from version control to discard it.
 
 ## Data Use
 

@@ -1,6 +1,6 @@
 {
   "source": "Census ACS 2022",
-  "table": "S1810 - Disability Characteristics",
+  "table": "B18101, B18102, B18103, B18104, B18105, B18106, B18107, C18108",
   "description": "Disability prevalence rates by county from Census ACS 2022",
   "records": 3222,
   "columns": [
@@ -23,5 +23,7 @@
   ],
   "fips_column": "fips",
   "collection_date": "2026-02-13",
-  "license": "Public Domain (US Government)"
+  "license": "Public Domain (US Government)",
+  "corrected": "2026-12-23",
+  "notes": "Counts from ACS 2018-2022. Difficulty with thinking, walking and self-care is asked from age 5, and with independent living from age 18."
 }
