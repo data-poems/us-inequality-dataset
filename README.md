@@ -10,7 +10,6 @@ tags:
   - food-deserts
   - healthcare
   - housing
-  - veterans
   - disability
   - education
   - economics
@@ -28,9 +27,9 @@ size_categories:
 
 **Live visualization:** [https://datapoems.io/datavis/interactive/atlas/](https://datapoems.io/datavis/interactive/atlas/)
 
-I collect inequality indicators for 3,222 US counties and county equivalents, alongside state veteran indicators and hospital facility records. The county tables cover food access proxies, healthcare proxies, housing, disability, income inequality, education, employment, and poverty.
+I collect inequality indicators for 3,222 US counties and county equivalents, alongside hospital facility records. The county tables cover food access proxies, healthcare proxies, housing, disability, income inequality, education, employment, and poverty.
 
-I assembled this for the inequality visualization series at [dr.eamer.dev/datavis](https://dr.eamer.dev/datavis/). Census ACS and CMS are identified in the supplied metadata, and a USDA source workbook is included separately. Source documentation is incomplete for several derived indicators and veteran tables; see the limits below.
+I assembled this for the inequality visualization series at [dr.eamer.dev/datavis](https://dr.eamer.dev/datavis/). Census ACS and CMS are identified in the supplied metadata, and a USDA source workbook is included separately. Source documentation is incomplete for several derived indicators; see the limits below.
 
 Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection.
 
@@ -47,6 +46,8 @@ Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection.
 | `merged/inequality_master.csv` | Both rates above, and the `healthcare_score`, `disability_score` and `composite_index` built on them | Rebuilt. The composite index moved 3.9 points on average and 21.4 at most |
 
 Tied counties now share a rank in those two scores. Before, ties went by row order, which favored states early in the alphabet. I compared the ACS columns in the county tables with the Census files, and the others matched.
+
+I also removed the `veterans/` folder, ten state tables on veterans, active duty, firearms, PTSD and suicide. Their veteran and total population counts were random numbers, not Census counts. The suicide rates matched no published VA figures, and none of the tables linked a source. Do not use copies from earlier downloads. No county file used them.
 
 `rebuild_health_disability.py` in the [GitHub repository](https://github.com/data-poems/us-inequality-dataset) reproduces the corrected columns.
 
@@ -78,18 +79,6 @@ Tied counties now share a rank in those two scores. Before, ties went by row ord
 | File | Records | Source |
 |------|---------|--------|
 | `housing_crisis_merged.csv` | 3,222 counties | Census ACS 2022 (rent burden, income, units) |
-
-### Veterans (`veterans/`)
-
-| File | Records | Source |
-|------|---------|--------|
-| `military_firearm_merged_analysis.csv` | 54 records, 50 distinct states | Census ACS + CDC + VA; source URLs and reference years not supplied |
-| `military_firearm_veterans.csv` | -- | Veteran population by state |
-| `military_firearm_ptsd.csv` | -- | PTSD and mental health indicators |
-| `military_firearm_suicide.csv` | -- | Veteran suicide rates |
-| `military_firearm_va_healthcare.csv` | -- | VA healthcare enrollment |
-| `military_firearm_firearms.csv` | -- | Firearm ownership rates |
-| + 4 more CSVs with metadata | -- | Active duty, FFL, economic impact, spouse employment |
 
 ### Economic (`economic/`)
 
@@ -134,7 +123,7 @@ State FIPS (2 digits) + County FIPS (3 digits)
 Example: "01001" = Autauga County, Alabama
 ```
 
-County tables can be joined one-to-one on `fips`. Hospital tables use facility IDs (`facility_id` or `Facility ID`), and veteran tables use state names; neither joins directly on county FIPS. For example:
+County tables can be joined one-to-one on `fips`. Hospital tables use facility IDs (`facility_id` or `Facility ID`); they do not join directly on county FIPS. For example:
 
 ```python
 import pandas as pd
@@ -217,11 +206,10 @@ const data = await d3.csv("healthcare/healthcare_desert_merged.csv");
 | Food Access Research Atlas (separate source workbook) | USDA ERS | [ers.usda.gov](https://www.ers.usda.gov/data-products/food-access-research-atlas/) |
 | Hospital Compare | CMS | [data.cms.gov](https://data.cms.gov/provider-data/dataset/xubh-q36u) |
 | Health Professional Shortage Areas | HRSA | [data.hrsa.gov](https://data.hrsa.gov) |
-| Veteran Statistics | VA + CDC | Multiple sources |
 
 ## Master Dataset
 
-`merged/inequality_master.csv` has 3,222 rows with unique county FIPS keys. It combines county indicators and includes `composite_index` and six dimension scores: economic, education, healthcare, housing, food, and disability. Hospital facilities and state veteran records are separate tables.
+`merged/inequality_master.csv` has 3,222 rows with unique county FIPS keys. It combines county indicators and includes `composite_index` and six dimension scores: economic, education, healthcare, housing, food, and disability. Hospital facilities are a separate table.
 
 The composite is a weighted average of the six scores: economic 25%, healthcare 20%, education, housing and food 15% each, disability 10%. `disability_score` is the county rank of `disability_rate`, from 0 to 100. `healthcare_score` is the mean of the ranks of `uninsured_rate` and `hospital_closure_risk`. The formulas for the other four scores are not supplied. Treat the scores as exploratory, and use the underlying indicators when you need a method you can reproduce.
 
@@ -229,7 +217,6 @@ The composite is a weighted average of the six scores: economic 25%, healthcare 
 
 - **Food access:** The county metadata identifies Census ACS poverty and vehicle access, without table IDs or a reference year. The workbook's presence does not establish that it contributed to the county CSV. No grocery-store fields support the earlier CBP claim. In every supplied county row, `snap_eligible_est = poverty_pop` and `snap_participants_est = round(snap_eligible_est * 0.67)`. This describes the stored values, not documented eligibility rules or measured SNAP enrollment. The assumption's rationale, vehicle-access denominators, and summary risk-score methods are not supplied.
 - **Healthcare:** Uninsured rates are ACS survey estimates for everyone in table B27001, which leaves out people in institutions and on active duty. Counties under 50,000 people are marked rural. `hospital_closure_risk` contains no hospital data: it is 25 points for a population under 50,000 plus 25 points for a poverty rate of 20% or more. It is not a probability that a hospital closes. No HRSA shortage data is included.
-- **Veterans:** The merged table has 54 records for 50 states. California appears three times, North Carolina twice, and Texas twice because installation-level economic impact records repeat state indicators. Do not sum repeated state populations or rates. The installation table lists Fort Liberty and Fort Bragg (Liberty) separately; their possible overlap is unresolved. The individual veteran-population table covers 49 states. Source URLs and reference years are missing across these files; creation timestamps do not establish reference years. The notebook retains installation repetitions in its veteran plots and summaries.
 - **Hospitals:** Both snapshots contain the same 5,421 facility IDs and 38 columns. `healthcare/cms_hospitals_2025.csv` retains the CMS headers and zero-padded ZIP codes; `cms/cms_hospitals_20260121.csv` renames the first 11 columns, drops leading ZIP zeros in 356 rows, and writes five group-footnote fields with decimal suffixes in some rows. All other field values match by facility ID. The filenames alone do not establish different reporting periods. Preserve facility IDs as strings and pad ZIP codes to five digits when needed.
 - **Coverage and missing values:** County files include DC and Puerto Rico and contain missing values. `food_deserts/state_rankings.json` and `food_deserts/children_impact.json` contain a nonstandard `NaN` for Puerto Rico's missing state name; strict JSON parsers reject those files. Source years vary; the fetch script covers only four ACS 2022 tables. The housing scatterplot uses complete rows across all three plotted fields so its coordinates and colors stay aligned.
 
@@ -249,4 +236,4 @@ The composite is a weighted average of the six scores: economic 25%, healthcare 
 
 MIT. See [LICENSE](LICENSE).
 
-Census, CMS, and USDA source material is third-party US federal data. Veteran source attribution and terms are not established by the supplied metadata; the MIT license does not resolve those missing source terms.
+Census, CMS, and USDA source material is third-party US federal data.

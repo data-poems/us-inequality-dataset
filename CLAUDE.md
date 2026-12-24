@@ -1,6 +1,6 @@
 # Repository Guide
 
-This repository contains county inequality indicators, state veteran tables, hospital facility records, and a USDA source workbook. See [README.md](README.md) for the file inventory, provenance limits, and merge conventions.
+This repository contains county inequality indicators, hospital facility records, and a USDA source workbook. See [README.md](README.md) for the file inventory, provenance limits, and merge conventions.
 
 ## Data Pipeline
 
@@ -21,7 +21,7 @@ The script uses the Python standard library and requires network access to the C
 
 ## Data Use
 
-County CSVs use unique five-digit `fips` strings. Hospital CSVs use facility identifiers, and veteran CSVs use state names. Installation matches repeat state indicators in the veteran merged table. Read identifier columns as strings and check join cardinality before aggregating.
+County CSVs use unique five-digit `fips` strings. Hospital CSVs use facility identifiers. Read identifier columns as strings and check join cardinality before aggregating.
 
 `exploration.ipynb` uses pandas, NumPy, Matplotlib, and a Jupyter environment. The raw workbook in `source/` uses Git LFS. The repository has no dependency manifest, test suite, or CI workflow.
 

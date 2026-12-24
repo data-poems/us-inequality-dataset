@@ -10,7 +10,6 @@ tags:
   - food-deserts
   - healthcare
   - housing
-  - veterans
   - disability
   - education
   - economics
@@ -26,7 +25,7 @@ size_categories:
 
 # US Inequality Atlas
 
-I collect inequality indicators for 3,222 US counties and county equivalents, alongside state veteran indicators and CMS hospital facilities. Source years vary, and several derived indicators have incomplete provenance.
+I collect inequality indicators for 3,222 US counties and county equivalents, alongside CMS hospital facilities. Source years vary, and several derived indicators have incomplete provenance.
 
 - **Repository:** [github.com/data-poems/us-inequality-dataset](https://github.com/data-poems/us-inequality-dataset)
 - **Part of:** [Data Trove](https://dr.eamer.dev/datavis/data_trove/)
@@ -43,6 +42,8 @@ I collect inequality indicators for 3,222 US counties and county equivalents, al
 
 Tied counties now share a rank in those two scores. Before, ties went by row order, which favored states early in the alphabet. I compared the ACS columns in the county tables with the Census files, and the others matched.
 
+I also removed the `veterans/` folder, ten state tables on veterans, active duty, firearms, PTSD and suicide. Their veteran and total population counts were random numbers, not Census counts. The suicide rates matched no published VA figures, and none of the tables linked a source. Do not use copies from earlier downloads. No county file used them.
+
 `rebuild_health_disability.py` in the [GitHub repository](https://github.com/data-poems/us-inequality-dataset) reproduces the corrected columns.
 
 ## Categories
@@ -53,7 +54,6 @@ Tied counties now share a rank in those two scores. Before, ties went by row ord
 | Healthcare | `healthcare/healthcare_desert_merged.csv` | 3,222 | Census ACS 2022 (B27001, B17001) |
 | Housing | `housing/housing_crisis_merged.csv` | 3,222 | Census ACS 2022 |
 | Hospitals | `cms/cms_hospitals_20260121.csv` | 5,421 | CMS Hospital Compare |
-| Veterans | `veterans/military_firearm_merged_analysis.csv` | 54 records, 50 states | Census + CDC + VA; source URLs and years unavailable |
 | Economic (Gini) | `economic/gini_by_county.csv` | 3,222 | Census ACS 2022 (B19083) |
 | Economic (Unemployment) | `economic/unemployment_by_county.csv` | 3,222 | Census ACS 2022 (B23025) |
 | Economic (Poverty Depth) | `economic/poverty_depth_by_county.csv` | 3,222 | Census ACS 2022 (C17002) |
@@ -62,7 +62,7 @@ Tied counties now share a rank in those two scores. Before, ties went by row ord
 
 ## FIPS Code Convention
 
-County tables use 5-digit FIPS codes (`state_fips + county_fips`): `"01001"` = Autauga County, Alabama. Hospital tables use facility IDs; veteran tables use state names. Read county FIPS and facility IDs as strings. The veteran merged table repeats state indicators for installation matches: California has three rows, North Carolina two, and Texas two. Do not sum those repeated state indicators.
+County tables use 5-digit FIPS codes (`state_fips + county_fips`): `"01001"` = Autauga County, Alabama. Hospital tables use facility IDs. Read county FIPS and facility IDs as strings.
 
 ## Sources
 
@@ -77,10 +77,10 @@ See [README.md](README.md) for Python examples, dependencies, notebook and fetch
 
 `merged/inequality_master.csv` contains 3,222 unique county rows, underlying indicators, a composite index, and six dimension scores. The composite is a weighted average of the six scores: economic 25%, healthcare 20%, education, housing and food 15% each, disability 10%. `disability_score` is the county rank of `disability_rate`, from 0 to 100. `healthcare_score` is the mean of the ranks of `uninsured_rate` and `hospital_closure_risk`. The formulas for the other four scores are not supplied.
 
-Food metadata does not establish USDA input to the county table. The stored SNAP estimates equal poverty population and 67% of that population (rounded), respectively; the assumption's rationale is unavailable. Counties under 50,000 people are marked rural. `hospital_closure_risk` contains no hospital data: it is 25 points for a population under 50,000 plus 25 points for a poverty rate of 20% or more. No HRSA shortage data is included. Veteran source URLs and reference years are unavailable. I treat these undocumented indicators as exploratory values.
+Food metadata does not establish USDA input to the county table. The stored SNAP estimates equal poverty population and 67% of that population (rounded), respectively; the assumption's rationale is unavailable. Counties under 50,000 people are marked rural. `hospital_closure_risk` contains no hospital data: it is 25 points for a population under 50,000 plus 25 points for a poverty rate of 20% or more. No HRSA shortage data is included. I treat these undocumented indicators as exploratory values.
 
 The two 5,421-row hospital files share facility IDs. The `cms/` copy renames the first 11 columns, drops leading ZIP zeros in 356 rows, and formats some footnotes as decimal strings; all other values match by facility ID. The filenames do not establish separate reporting periods.
 
 ## License
 
-MIT. See the repository's [LICENSE](LICENSE). Census, CMS, and USDA material is third-party US federal data. Veteran source terms are not established by the supplied metadata.
+MIT. See the repository's [LICENSE](LICENSE). Census, CMS, and USDA material is third-party US federal data.
