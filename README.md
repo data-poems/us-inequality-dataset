@@ -37,6 +37,15 @@ Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection.
 
 ## Corrections
 
+**December 27, 2026.** The Census Bureau publishes no median rent for ten sparsely populated counties, and the housing and master files treated the gap as a real figure. Loving County, Texas had a rent-to-income ratio of 1,200% and read "Extremely Burdened". The other nine read "Affordable".
+
+| File | Now |
+|------|-----|
+| `housing/housing_crisis_merged.csv` | `rent_to_income_ratio` and `affordability_category` are empty for all ten |
+| `merged/inequality_master.csv` | `rent_to_income_ratio` is empty for Loving County, and `housing_score` and `composite_index` are recalculated. Loving County's housing score goes from 50.1 to 0.2, and its composite from 51.0 to 43.5. No other county moves by more than 0.1 |
+
+The ten are Alpine County, California; Owsley County, Kentucky; Cameron Parish, Louisiana; Borden, Glasscock, Kenedy, King, Loving and Terrell counties, Texas; and Daggett County, Utah.
+
 **December 23, 2026.** Three files held wrong insurance and disability figures. If you downloaded them before this date, download them again.
 
 | File | What was wrong | Now |
@@ -211,7 +220,7 @@ const data = await d3.csv("healthcare/healthcare_desert_merged.csv");
 
 `merged/inequality_master.csv` has 3,222 rows with unique county FIPS keys. It combines county indicators and includes `composite_index` and six dimension scores: economic, education, healthcare, housing, food, and disability. Hospital facilities are a separate table.
 
-The composite is a weighted average of the six scores: economic 25%, healthcare 20%, education, housing and food 15% each, disability 10%. `disability_score` is the county rank of `disability_rate`, from 0 to 100. `healthcare_score` is the mean of the ranks of `uninsured_rate` and `hospital_closure_risk`. The formulas for the other four scores are not supplied. Treat the scores as exploratory, and use the underlying indicators when you need a method you can reproduce.
+The composite is a weighted average of the six scores: economic 25%, healthcare 20%, education, housing and food 15% each, disability 10%. `disability_score` is the county rank of `disability_rate`, from 0 to 100. `healthcare_score` is the mean of the ranks of `uninsured_rate` and `hospital_closure_risk`. `housing_score` is the mean of the ranks of `pct_rent_burdened_30` and `rent_to_income_ratio`. For the ten counties with no rent figure it rests on the first alone. The formulas for the other three scores are not supplied. Treat the scores as exploratory, and use the underlying indicators when you need a method you can reproduce.
 
 ## Provenance and Limits
 
